@@ -1,0 +1,178 @@
+{
+  "schema": "any.website-source/v2",
+  "type": "website_v2",
+  "name": "黄果剧场",
+  "version": 1,
+  "playbackMode": "native",
+  "siteURL": "https://huangguo.video",
+  "logoURL": "https://huangguo.video/assets/img/favicon.png",
+  "siteHeaders": {
+    "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+    "Referer": "https://huangguo.video/"
+  },
+  "mediaHeaders": {
+    "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+    "Referer": "https://huangguo.video/",
+    "Origin": "https://huangguo.video"
+  },
+  "categories": [
+    { "id": "videos?", "name": "🎬 全部视频" },
+    { "id": "videos?category=1", "name": "🎵 MV / 音乐剧" },
+    { "id": "videos?category=2", "name": "📱 短片" },
+    { "id": "videos?category=3", "name": "📺 连续剧" },
+    { "id": "videos?category=4", "name": "✂️ 片段" }
+  ],
+  "catalog": {
+    "url": "https://huangguo.video/{category:raw}&page={page}",
+    "method": "GET",
+    "timeoutSeconds": 15,
+    "retryCount": 1,
+    "cacheTTLSeconds": 180,
+    "response": "html",
+    "itemSelector": "article.video-card",
+    "id": {
+      "selector": "a[href^='/series/'], a[href^='/video/']",
+      "attribute": "href",
+      "transforms": [
+        { "type": "absoluteURL" }
+      ]
+    },
+    "title": {
+      "selector": "img[alt]",
+      "attribute": "alt",
+      "fallbacks": [
+        { "selector": "p.font-display, p.truncate", "attribute": "text" }
+      ],
+      "transforms": [
+        { "type": "collapseWhitespace" }
+      ]
+    },
+    "cover": {
+      "selector": "img[src^='/uploads/']",
+      "attribute": "src",
+      "transforms": [
+        { "type": "absoluteURL" }
+      ]
+    },
+    "remark": {
+      "selector": "p.font-mono-meta",
+      "attribute": "text",
+      "transforms": [
+        { "type": "collapseWhitespace" }
+      ]
+    }
+  },
+  "search": {
+    "url": "https://huangguo.video/search?q={keyword:query}&page={page}",
+    "method": "GET",
+    "timeoutSeconds": 15,
+    "retryCount": 1,
+    "cacheTTLSeconds": 60,
+    "response": "html",
+    "itemSelector": "article.video-card",
+    "id": {
+      "selector": "a[href^='/series/'], a[href^='/video/']",
+      "attribute": "href",
+      "transforms": [
+        { "type": "absoluteURL" }
+      ]
+    },
+    "title": {
+      "selector": "img[alt]",
+      "attribute": "alt",
+      "fallbacks": [
+        { "selector": "p.font-display, p.truncate", "attribute": "text" }
+      ],
+      "transforms": [
+        { "type": "collapseWhitespace" }
+      ]
+    },
+    "cover": {
+      "selector": "img[src^='/uploads/']",
+      "attribute": "src",
+      "transforms": [
+        { "type": "absoluteURL" }
+      ]
+    },
+    "remark": {
+      "selector": "p.font-mono-meta",
+      "attribute": "text",
+      "transforms": [
+        { "type": "collapseWhitespace" }
+      ]
+    }
+  },
+  "detail": {
+    "url": "{detailURL}",
+    "method": "GET",
+    "timeoutSeconds": 15,
+    "retryCount": 1,
+    "cacheTTLSeconds": 300,
+    "response": "html",
+    "requiresRenderedHTML": false,
+    "itemSelector": "a[href^='/video/']",
+    "id": {
+      "selector": "a[href^='/video/']",
+      "attribute": "href",
+      "transforms": [
+        { "type": "absoluteURL" }
+      ]
+    },
+    "title": {
+      "selector": "img[alt]",
+      "attribute": "alt",
+      "fallbacks": [
+        { "selector": "p.font-display", "attribute": "text" }
+      ],
+      "transforms": [
+        { "type": "collapseWhitespace" }
+      ]
+    },
+    "cover": {
+      "selector": "img[src^='/uploads/content/video/']",
+      "attribute": "src",
+      "transforms": [
+        { "type": "absoluteURL" }
+      ]
+    },
+    "remark": {
+      "selector": "p.font-mono-meta",
+      "attribute": "text",
+      "transforms": [
+        { "type": "collapseWhitespace" }
+      ]
+    }
+  },
+  "playback": {
+    "episodeSelector": "[data-episode-list] a[href^='/video/']",
+    "episodeName": {
+      "selector": "p.font-display",
+      "attribute": "text",
+      "fallbacks": [
+        { "selector": "img[alt]", "attribute": "alt" },
+        { "selector": "title", "attribute": "text" }
+      ],
+      "transforms": [
+        { "type": "regexReplace", "pattern": "\\s*·\\s*黄果剧场\\s*$", "replacement": "" },
+        { "type": "collapseWhitespace" }
+      ]
+    },
+    "episodeURL": {
+      "selector": "a[href^='/video/']",
+      "attribute": "href",
+      "transforms": [
+        { "type": "absoluteURL" }
+      ]
+    },
+    "directURLRegex": "data-hls=\"(/uploads/content/video/[^\"]+\\.m3u8)\"",
+    "requiresWebViewFallback": false,
+    "allowDetailPlaybackFallback": true,
+    "trustedCDNs": [
+      "huangguo.video",
+      "m3u8",
+      "mp4"
+    ]
+  }
+}
